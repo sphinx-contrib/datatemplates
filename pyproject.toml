@@ -36,7 +36,7 @@ homepage = "https://sphinxcontribdatatemplates.readthedocs.io/en/latest/"
 repository = "http://github.com/sphinx-contrib/datatemplates"
 
 [project.optional-dependencies]
-test = ["pytest", "beautifulsoup4"]
+test = ["pytest", "pytest-cov", "beautifulsoup4"]
 lint = ["ruff", "pre-commit"]
 docs = ["sphinx", "sphinxcontrib-runcmd"]
 build = ["twine", "check-python-versions"]

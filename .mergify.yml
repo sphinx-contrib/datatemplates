@@ -1,9 +1,9 @@
 queue_rules:
   - name: default
     queue_conditions:
-      - "check-success=build (docs:build)"
-      - "check-success=build (test:lint)"
-      - "check-success=build (test:pkglint)"
+      - "check-success=build (docs)"
+      - "check-success=build (lint)"
+      - "check-success=build (pkglint)"
       - "check-success=build (3.14)"
       - "check-success=build (3.15)"
       - "-draft"
@@ -39,9 +39,9 @@ pull_request_rules:
   - name: Automatic queue on approval
     conditions:
       - and:
-          - "check-success=build (docs:build)"
-          - "check-success=build (test:lint)"
-          - "check-success=build (test:pkglint)"
+          - "check-success=build (docs)"
+          - "check-success=build (lint)"
+          - "check-success=build (pkglint)"
           - "check-success=build (3.14)"
           - "check-success=build (3.15)"
           - "-draft"

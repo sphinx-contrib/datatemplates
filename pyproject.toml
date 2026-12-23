@@ -37,9 +37,10 @@ homepage = "https://sphinxcontribdatatemplates.readthedocs.io/en/latest/"
 repository = "http://github.com/sphinx-contrib/datatemplates"
 
 [project.optional-dependencies]
-linter = ["ruff"]
 test = ["pytest", "beautifulsoup4"]
-build = ["twine"]
+lint = ["ruff==0.11.13", "pre-commit"]
+docs = ["sphinx"]
+build = ["twine", "check-python-versions"]
 
 [tool.hatch.version]
 source = "vcs"
@@ -58,24 +59,6 @@ exclude = ["/doc", "/tests", "/dist", "/build"]
 
 [tool.hatch.metadata]
 allow-direct-references = true
-
-[tool.hatch.envs.test]
-features = ["test", "linter", "build"]
-dependencies = ["check-python-versions"]
-[tool.hatch.envs.test.scripts]
-test = "pytest tests"
-lint = ["ruff check sphinxcontrib", "ruff format --check sphinxcontrib"]
-lint-fix = ["ruff format sphinxcontrib"]
-pkglint = [
-    "hatch build",
-    "twine check dist/*.tar.gz",
-    "check-python-versions --only pyproject.toml,.github/workflows/test.yml",
-]
-
-[tool.hatch.envs.docs]
-dependencies = ["sphinx"]
-[tool.hatch.envs.docs.scripts]
-build = "python -m sphinx.cmd.build -E -W -v -T doc/source doc/build"
 
 [tool.ruff]
 exclude = ["sphinxcontrib/datatemplates/version.py"]

@@ -145,7 +145,7 @@ class DataTemplateBase(rst.Directive):
 
     def run(self):
         env = self.state.document.settings.env
-        app = env.app
+        app = env._app
         builder = app.builder
 
         if "source" in self.options:
@@ -503,7 +503,7 @@ class DataTemplateLegacy(rst.Directive):
 
     def run(self):
         env = self.state.document.settings.env
-        app = env.app
+        app = env._app
         builder = app.builder
 
         try:

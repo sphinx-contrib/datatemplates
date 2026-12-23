@@ -892,7 +892,6 @@ dependencies = [
     { name = "defusedxml" },
     { name = "pyyaml" },
     { name = "sphinx" },
-    { name = "sphinxcontrib-runcmd" },
 ]
 
 [package.optional-dependencies]
@@ -902,6 +901,7 @@ build = [
 ]
 docs = [
     { name = "sphinx" },
+    { name = "sphinxcontrib-runcmd" },
 ]
 lint = [
     { name = "pre-commit" },
@@ -923,7 +923,7 @@ requires-dist = [
     { name = "ruff", marker = "extra == 'lint'" },
     { name = "sphinx" },
     { name = "sphinx", marker = "extra == 'docs'" },
-    { name = "sphinxcontrib-runcmd" },
+    { name = "sphinxcontrib-runcmd", marker = "extra == 'docs'" },
     { name = "twine", marker = "extra == 'build'" },
 ]
 provides-extras = ["build", "docs", "lint", "test"]

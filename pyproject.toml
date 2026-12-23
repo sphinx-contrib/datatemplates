@@ -18,14 +18,13 @@ classifiers = [
     "License :: OSI Approved :: BSD License",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Documentation",
     "Topic :: Utilities",
 ]
 
-requires-python = ">=3.11"
+requires-python = ">=3.14"
 
 dependencies = ["Sphinx", "PyYAML", "defusedxml", "sphinxcontrib-runcmd"]
 
@@ -38,7 +37,7 @@ repository = "http://github.com/sphinx-contrib/datatemplates"
 
 [project.optional-dependencies]
 test = ["pytest", "beautifulsoup4"]
-lint = ["ruff==0.11.13", "pre-commit"]
+lint = ["ruff", "pre-commit"]
 docs = ["sphinx"]
 build = ["twine", "check-python-versions"]
 
@@ -62,3 +61,6 @@ allow-direct-references = true
 
 [tool.ruff]
 exclude = ["sphinxcontrib/datatemplates/version.py"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

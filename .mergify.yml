@@ -1,3 +1,19 @@
+queue_rules:
+  - name: default
+    queue_conditions:
+      - "check-success=build (docs:build)"
+      - "check-success=build (test:lint)"
+      - "check-success=build (test:pkglint)"
+      - "check-success=build (3.14)"
+      - "check-success=build (3.15)"
+      - "-draft"
+      - or:
+          - "approved-reviews-by=dhellmann"
+          - "author=dhellmann"
+          - "approved-reviews-by=janbrohl"
+          - "author=janbrohl"
+    merge_method: merge
+
 pull_request_rules:
   - name: Add CI label
     conditions:
@@ -20,7 +36,7 @@ pull_request_rules:
         add:
           - mergify
 
-  - name: Automatic merge on approval
+  - name: Automatic queue on approval
     conditions:
       - and:
           - "check-success=build (docs:build)"
@@ -35,5 +51,5 @@ pull_request_rules:
               - "approved-reviews-by=janbrohl"
               - "author=janbrohl"
     actions:
-      merge:
-        method: merge
+      queue:
+        name: default

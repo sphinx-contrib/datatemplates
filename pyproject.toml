@@ -26,7 +26,7 @@ classifiers = [
 
 requires-python = ">=3.14"
 
-dependencies = ["Sphinx", "PyYAML", "defusedxml", "sphinxcontrib-runcmd"]
+dependencies = ["Sphinx", "PyYAML", "defusedxml"]
 
 [project.scripts]
 datatemplate = "sphinxcontrib.datatemplates.cli:main"
@@ -38,7 +38,7 @@ repository = "http://github.com/sphinx-contrib/datatemplates"
 [project.optional-dependencies]
 test = ["pytest", "beautifulsoup4"]
 lint = ["ruff", "pre-commit"]
-docs = ["sphinx"]
+docs = ["sphinx", "sphinxcontrib-runcmd"]
 build = ["twine", "check-python-versions"]
 
 [tool.hatch.version]

@@ -2,11 +2,27 @@
  Release History
 =================
 
-Next
-====
+0.12.0
+======
 
-* Switch packaging tool to hatch
-* Switch linter to ruff
+* Add an automated workflow for creating releases from tags. (contribution by Doug Hellmann)
+* Update Mergify configuration and queue approved pull requests. (contribution by Doug Hellmann)
+* Add agent guidance documentation. (contribution by Doug Hellmann)
+* Expand test coverage for directive, loader, template rendering, CLI, and edge-case behavior.
+  (contribution by Doug Hellmann)
+* Fix deprecated Sphinx environment application access. (contribution by Doug Hellmann)
+* Move ``sphinxcontrib-runcmd`` into the documentation extra. (contribution by Shashwat Mishra)
+* Require Python 3.14 or newer. (contribution by Doug Hellmann)
+* Use PyPI trusted publishing for releases. (contribution by Doug Hellmann)
+* Switch development checks to ``uv``. (contribution by Doug Hellmann)
+* Add pytest coverage reporting configuration. (contribution by Doug Hellmann)
+* Fix version file writing. (contribution by Doug Hellmann)
+* Update release notes. (contribution by Doug Hellmann)
+* Switch linting to Ruff. (contribution by Doug Hellmann)
+* Update GitHub Actions configuration. (contribution by Doug Hellmann)
+* Fix documentation builds. (contribution by Doug Hellmann)
+* Move tox settings to Hatch environments. (contribution by Doug Hellmann)
+* Switch packaging to Hatchling and hatch-vcs. (contribution by Doug Hellmann)
 
 0.10.0
 ======

@@ -12,10 +12,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        hatch-environment:
-          - docs:build
-          - test:lint
-          - test:pkglint
+        check:
+          - docs
+          - lint
+          - pkglint
 
     steps:
       - uses: actions/checkout@v2
@@ -24,9 +24,25 @@ jobs:
 
       - name: Set up Python
         uses: actions/setup-python@v4
+        with:
+          python-version: "3.13"
 
-      - name: Install dependencies
-        run: python -m pip install hatch
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
 
-      - name: Run
-        run: hatch run ${{ matrix.hatch-environment }}
+      - name: Build documentation
+        if: matrix.check == 'docs'
+        run: uv run --extra docs sphinx-build -E -W -v -T doc/source doc/build
+
+      - name: Lint
+        if: matrix.check == 'lint'
+        run: |
+          uv run --extra lint ruff check sphinxcontrib
+          uv run --extra lint ruff format --check sphinxcontrib
+
+      - name: Check package
+        if: matrix.check == 'pkglint'
+        run: |
+          uv build
+          uv run --extra build twine check dist/*.tar.gz
+          uv run --extra build check-python-versions --only pyproject.toml,.github/workflows/test.yml

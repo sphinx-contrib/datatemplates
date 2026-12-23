@@ -1,0 +1,23 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.11.13
+    hooks:
+      - id: ruff
+        args: [--fix]
+        files: ^sphinxcontrib/
+      - id: ruff-format
+        files: ^sphinxcontrib/
+  - repo: local
+    hooks:
+      - id: unit-tests
+        name: unit tests
+        entry: uv run --extra test pytest tests
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: documentation-build
+        name: documentation build
+        entry: uv run --extra docs sphinx-build -E -W -v -T doc/source doc/build
+        language: system
+        pass_filenames: false
+        always_run: true

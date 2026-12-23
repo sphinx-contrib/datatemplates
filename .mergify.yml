@@ -26,9 +26,8 @@ pull_request_rules:
           - "check-success=build (docs:build)"
           - "check-success=build (test:lint)"
           - "check-success=build (test:pkglint)"
-          - "check-success=build (3.11)"
-          - "check-success=build (3.12)"
-          - "check-success=build (3.13)"
+          - "check-success=build (3.14)"
+          - "check-success=build (3.15)"
           - "-draft"
           - or:
               - "approved-reviews-by=dhellmann"

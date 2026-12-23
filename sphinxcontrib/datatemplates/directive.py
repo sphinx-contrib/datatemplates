@@ -1,4 +1,3 @@
-import codecs
 import csv
 import json
 import mimetypes
@@ -443,10 +442,7 @@ class DataTemplateLegacy(rst.Directive):
 
     def _load_csv(self, filename, encoding):
         try:
-            if encoding is None:
-                f = open(filename, "r", newline="")
-            else:
-                f = codecs.open(filename, "r", newline="", encoding=encoding)
+            f = open(filename, "r", newline="", encoding=encoding)
             dialect = self.options.get("csvdialect")
             if dialect == "auto":
                 sample = f.read(8192)
@@ -469,20 +465,14 @@ class DataTemplateLegacy(rst.Directive):
 
     def _load_json(self, filename, encoding):
         try:
-            if encoding is None:
-                f = open(filename, "r")
-            else:
-                f = codecs.open(filename, "r", encoding=encoding)
+            f = open(filename, "r", encoding=encoding)
             return json.load(f)
         finally:
             f.close()
 
     def _load_yaml(self, filename, encoding):
         try:
-            if encoding is None:
-                f = open(filename, "r")
-            else:
-                f = codecs.open(filename, "r", encoding=encoding)
+            f = open(filename, "r", encoding=encoding)
             return yaml.safe_load(f)
         finally:
             f.close()

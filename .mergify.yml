@@ -6,6 +6,7 @@ queue_rules:
       - "check-success=build (pkglint)"
       - "check-success=build (3.14)"
       - "check-success=build (3.15)"
+      - "check-success=Build and publish Python distributions to PyPI"
       - "-draft"
       - or:
           - "approved-reviews-by=dhellmann"
@@ -44,6 +45,7 @@ pull_request_rules:
           - "check-success=build (pkglint)"
           - "check-success=build (3.14)"
           - "check-success=build (3.15)"
+          - "check-success=Build and publish Python distributions to PyPI"
           - "-draft"
           - or:
               - "approved-reviews-by=dhellmann"

@@ -39,7 +39,7 @@ repository = "http://github.com/sphinx-contrib/datatemplates"
 test = ["pytest", "pytest-cov", "beautifulsoup4"]
 lint = ["ruff", "pre-commit"]
 docs = ["sphinx", "sphinxcontrib-runcmd"]
-build = ["twine", "check-python-versions"]
+build = ["build", "twine", "check-python-versions"]
 
 [tool.hatch.version]
 source = "vcs"
